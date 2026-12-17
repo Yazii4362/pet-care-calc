@@ -1,4 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="16" fill="#E08A2E"/>
-  <text x="32" y="42" font-size="30" text-anchor="middle" font-family="-apple-system,system-ui,sans-serif">🐾</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="멍냥밥상 로고">
+  <rect width="64" height="64" rx="18" fill="#E08A2E"/>
+  <path d="M22.5 31c2.3-7.4 6-11 9.5-11s7.2 3.6 9.5 11Z" fill="#fff"/>
+  <ellipse cx="32" cy="32.6" rx="17" ry="4.4" fill="#FFE7C9"/>
+  <path d="M15 32.6h34c0 9.6-7.6 16.4-17 16.4s-17-6.8-17-16.4Z" fill="#fff"/>
+  <circle cx="27.4" cy="40" r="2.3" fill="#8A4E10"/>
+  <circle cx="36.6" cy="40" r="2.3" fill="#8A4E10"/>
+  <path d="M29.2 44.8c1.7 1.5 3.9 1.5 5.6 0" stroke="#8A4E10" stroke-width="2.1" stroke-linecap="round" fill="none"/>
 </svg>
