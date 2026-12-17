@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>강아지·고양이 사료량 계산기 | 하루 칼로리·급여량·위험음식 - 멍냥칼로리</title>
+<meta name="description" content="체중과 활동량만 넣으면 강아지·고양이의 하루 필요 칼로리(RER·MER)와 사료 급여량(g), 사람 나이 환산을 계산합니다. 초콜릿·포도·양파·자일리톨 섭취 시 위험도도 확인하세요.">
+<link rel="canonical" href="https://pet-care-calc.vercel.app/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="멍냥칼로리">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="멍냥칼로리">
+<meta property="og:title" content="강아지·고양이 사료량 계산기 | 하루 칼로리·위험음식">
+<meta property="og:description" content="RER·MER로 하루 사료량을 계산하고, 위험 음식 섭취 시 위험도를 체중 대비로 확인하세요.">
+<meta property="og:url" content="https://pet-care-calc.vercel.app/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="멍냥칼로리 · 사료량 계산기">
+<meta name="twitter:description" content="하루 필요 칼로리와 급여량, 사람 나이 환산, 위험 음식 위험도 계산.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/favicon.svg">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/styles.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3376087818534224" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "멍냥칼로리 - 반려동물 사료량 계산기",
+  "url": "https://pet-care-calc.vercel.app/",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "All",
+  "inLanguage": "ko",
+  "description": "강아지·고양이의 체중과 활동량으로 하루 필요 칼로리와 사료 급여량을 계산하고, 위험 음식 섭취량의 위험도를 확인합니다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+}
+</script>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="wrap hdr__in">
+    <a class="brand" href="/"><span class="brand__mark" aria-hidden="true">🐾</span><span class="brand__name">멍냥칼로리</span></a>
+    <nav class="hdr__nav" aria-label="주요 메뉴">
+      <a href="#calc">사료량</a>
+      <a href="#risk">위험음식</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Pet calorie</p>
+      <h1>우리 아이 하루 사료,<br>몇 g일까요?</h1>
+      <p class="lede">체중과 활동량만 넣으면 하루 필요 칼로리와 사료 급여량, 사람 나이 환산까지 계산합니다. 실수로 먹은 초콜릿·포도가 얼마나 위험한지도 바로 확인하세요.</p>
+      <ul class="hero__tags">
+        <li>강아지·고양이</li>
+        <li>RER·MER 공식</li>
+        <li>위험 음식 8종</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="ad-slot" data-slot="top"></div>
+  </div>
+
+  <section id="calc" class="section wrap">
+    <div class="card card--pad">
+      <form id="feedForm" autocomplete="off">
+        <div class="field">
+          <span class="field__label">반려동물</span>
+          <div class="seg" id="petSeg" role="group" aria-label="반려동물 종류">
+            <button type="button" data-pet="dog" aria-pressed="true">🐶 강아지</button>
+            <button type="button" data-pet="cat" aria-pressed="false">🐱 고양이</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="grid-2">
+            <div>
+              <label for="weight">체중 (kg)</label>
+              <input class="input" type="number" id="weight" inputmode="decimal" min="0.3" max="90" step="0.1" value="5.5" required>
+            </div>
+            <div>
+              <label for="age">나이 (살)</label>
+              <input class="input" type="number" id="age" inputmode="decimal" min="0" max="30" step="0.5" value="3">
+            </div>
+          </div>
+          <p class="field__hint">12개월 미만은 0.5 단위로 넣어 주세요. (예: 6개월 = 0.5)</p>
+        </div>
+
+        <div class="field">
+          <span class="field__label">활동량</span>
+          <div class="seg" id="activitySeg" role="group" aria-label="활동량">
+            <button type="button" data-act="low" aria-pressed="false">실내 위주</button>
+            <button type="button" data-act="normal" aria-pressed="true">보통</button>
+            <button type="button" data-act="high" aria-pressed="false">활발</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field__label">중성화 수술</span>
+          <div class="seg" id="neutSeg" role="group" aria-label="중성화 여부">
+            <button type="button" data-neut="yes" aria-pressed="true">했어요</button>
+            <button type="button" data-neut="no" aria-pressed="false">안 했어요</button>
+          </div>
+          <p class="field__hint">중성화 후에는 필요 열량이 약 20% 줄어듭니다.</p>
+        </div>
+
+        <div class="field">
+          <label for="kcal">사료 열량 (kcal / 100g)</label>
+          <div class="input-group">
+            <input class="input" type="number" id="kcal" inputmode="numeric" min="200" max="600" step="5" value="350" required>
+            <span class="input-suffix">kcal</span>
+          </div>
+          <p class="field__hint">사료 봉투 뒷면의 &lsquo;조단백·조지방&rsquo; 표시 또는 열량 표기를 확인하세요. 보통 건식 330~400kcal입니다.</p>
+        </div>
+
+        <div class="field">
+          <label for="goal">급여 목적</label>
+          <select class="select" id="goal">
+            <option value="keep">현재 체중 유지</option>
+            <option value="diet">다이어트 (감량)</option>
+          </select>
+        </div>
+
+        <button class="btn" type="submit">하루 사료량 계산하기</button>
+      </form>
+    </div>
+
+    <div class="result" id="result" aria-live="polite">
+      <div class="result__head">
+        <h2 class="result__title" id="resTitle">하루 사료량</h2>
+        <span class="pill pill--brand" id="resPill">하루</span>
+      </div>
+      <div class="result__body" id="resBody"></div>
+      <div class="result__foot" id="resFoot"></div>
+    </div>
+
+    <div class="ad-slot" data-slot="result"></div>
+  </section>
+
+  <section id="risk" class="section wrap">
+    <div class="section__head">
+      <h2>위험 음식 위험도</h2>
+      <p>먹은 음식과 양을 넣으면 체중 대비 위험도를 계산합니다.</p>
+    </div>
+    <div class="card card--pad">
+      <form id="riskForm" autocomplete="off">
+        <div class="field">
+          <label for="food">먹은 음식</label>
+          <select class="select" id="food">
+            <option value="milk_choco">밀크 초콜릿</option>
+            <option value="dark_choco">다크 초콜릿</option>
+            <option value="cocoa">코코아 파우더</option>
+            <option value="grape">포도</option>
+            <option value="raisin">건포도</option>
+            <option value="onion">양파</option>
+            <option value="garlic">마늘</option>
+            <option value="xylitol">자일리톨 (껌·사탕)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="amount">먹은 양 (g)</label>
+          <div class="input-group">
+            <input class="input" type="number" id="amount" inputmode="decimal" min="0" step="1" value="20" required>
+            <span class="input-suffix">g</span>
+          </div>
+          <p class="field__hint">초콜릿은 한 조각 약 5~10g, 포도는 한 알 약 5g 정도입니다.</p>
+        </div>
+        <button class="btn btn--ghost" type="submit">위험도 확인하기</button>
+      </form>
+    </div>
+
+    <div class="result" id="riskResult" aria-live="polite">
+      <div class="result__head">
+        <h2 class="result__title" id="riskTitle">섭취 위험도</h2>
+        <span class="pill" id="riskPill">대기</span>
+      </div>
+      <div class="result__body" id="riskBody"></div>
+      <div class="result__foot" id="riskFoot"></div>
+    </div>
+  </section>
+
+  <section id="guide" class="section wrap">
+    <div class="section__head">
+      <h2>사용법</h2>
+      <p>숫자 세 개면 급여량이 나옵니다.</p>
+    </div>
+    <ol class="steps">
+      <li>
+        <h3>체중과 활동량을 넣습니다</h3>
+        <p>우리 아이 몸무게를 0.1kg 단위로 넣고, 하루에 얼마나 움직이는지 고르세요. 산책을 매일 1시간 이상 하면 &lsquo;활발&rsquo;, 실내에서 주로 지내면 &lsquo;실내 위주&rsquo;입니다.</p>
+      </li>
+      <li>
+        <h3>사료 열량을 확인합니다</h3>
+        <p>사료 봉투의 kcal/100g 또는 kcal/kg 표기를 보고 넣으세요. kcal/kg로 적혀 있으면 10으로 나누면 됩니다. 간식은 하루 열량의 10% 안쪽으로 주는 것이 좋습니다.</p>
+      </li>
+      <li>
+        <h3>급여량을 두세 번에 나눠 줍니다</h3>
+        <p>성견·성묘는 하루 2회, 어린 개체나 노령묘는 3회로 나눠 주는 경우가 많습니다. 결과 카드에서 한 끼 양을 바로 확인할 수 있습니다.</p>
+      </li>
+    </ol>
+
+    <div class="divider"></div>
+
+    <div class="prose mt-24">
+      <h2>사료량은 어떻게 계산할까</h2>
+      <p>반려동물의 하루 필요 열량은 두 단계로 구합니다. 먼저 <strong>RER(휴식 에너지 요구량)</strong>은 아무것도 하지 않고 누워 있어도 쓰는 에너지로, 체중(kg)의 0.75제곱에 70을 곱합니다. 그다음 활동량·중성화·나이에 따른 계수(MER)를 곱하면 하루에 실제로 필요한 열량이 나옵니다.</p>
+      <p>예를 들어 5kg 중성화 강아지의 RER은 70 × 5<sup>0.75</sup> ≈ 234kcal입니다. 여기에 중성화 성견 계수 1.6을 곱하면 약 374kcal, 350kcal/100g 사료라면 하루 약 107g이 됩니다.</p>
+      <p>사료 봉투에 적힌 급여량보다 계산 결과가 적게 나오는 경우가 많은데, 봉투 표기는 활동량이 많은 개체를 기준으로 여유 있게 적혀 있기 때문입니다. 반대로 계산량보다 살이 찐다면 간식과 산책량을 함께 조정하세요.</p>
+
+      <h3>사람 나이 환산</h3>
+      <p>개와 고양이의 노화 속도는 첫 2년이 가장 빠릅니다. 1살은 사람 나이 약 15살, 2살은 약 24살에 해당하고, 그 뒤로는 강아지가 1년에 약 5살씩, 고양이가 약 4살씩 나이를 먹는 것으로 계산합니다. 대형견은 이보다 빨리 늙고, 소형견은 조금 느립니다.</p>
+
+      <h2>위험 음식, 얼마나 먹으면 위험할까</h2>
+      <p>독성은 &lsquo;먹었냐&rsquo;보다 <strong>체중 대비 얼마나 먹었냐</strong>로 판단합니다. 같은 초콜릿 한 조각도 2kg 치와와와 30kg 리트리버에게는 전혀 다른 사건입니다.</p>
+      <table>
+        <thead><tr><th>음식</th><th>위험 기준(체중 1kg당)</th><th>증상</th></tr></thead>
+        <tbody>
+          <tr><td>다크 초콜릿</td><td>약 3.6g</td><td>구토·흥분·심장 박동 증가</td></tr>
+          <tr><td>밀크 초콜릿</td><td>약 10g</td><td>같은 증상, 다크보다 약함</td></tr>
+          <tr><td>포도·건포도</td><td>약 0.7g</td><td>급성 신부전</td></tr>
+          <tr><td>양파</td><td>강아지 15g / 고양이 5g</td><td>용혈성 빈혈</td></tr>
+          <tr><td>마늘</td><td>강아지 5g / 고양이 1g</td><td>빈혈·위장 장애</td></tr>
+          <tr><td>자일리톨</td><td>강아지 0.1g</td><td>저혈당·간 손상</td></tr>
+        </tbody>
+      </table>
+      <p class="small">위 수치는 문헌에서 보고된 최소 독성 용량을 반올림한 값입니다. 개체에 따라 훨씬 적은 양에도 반응할 수 있습니다.</p>
+
+      <h2>이럴 땐 계산하지 말고 병원으로</h2>
+      <p>구토·설사·경련·호흡 곤란·침 흘림·쓰러짐 중 하나라도 있으면 계산 결과와 상관없이 바로 동물병원에 가야 합니다. 자일리톨은 섭취 후 30분 안에 저혈당이 올 수 있어 시간이 중요하고, 포도는 먹은 뒤 48~72시간까지 신장 수치를 확인해야 합니다. 병원에 갈 때는 <strong>먹은 음식의 포장지나 남은 양</strong>을 함께 가져가면 치료에 큰 도움이 됩니다.</p>
+    </div>
+
+    <div class="ad-slot" data-slot="guide"></div>
+  </section>
+
+  <section id="faq" class="section wrap">
+    <div class="section__head">
+      <h2>자주 묻는 질문</h2>
+      <p>사료량과 위험 음식에 대한 질문 5가지</p>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>계산한 양보다 사료를 더 달라고 하는데 괜찮나요?</summary>
+        <div class="faq__a"><p>급여량은 출발점입니다. 2주 정도 같은 양을 주면서 체중과 변 상태를 확인하세요. 갈비뼈가 만져지지 않을 만큼 통통해지면 10% 줄이고, 반대로 마르면 10% 늘리는 식으로 조정하면 됩니다.</p></div>
+      </details>
+      <details>
+        <summary>간식은 얼마나 줘도 되나요?</summary>
+        <div class="faq__a"><p>하루 총 열량의 10% 이내가 일반적인 권장치입니다. 하루 370kcal가 필요한 아이에게는 약 37kcal, 작은 간식 3~4개 정도입니다. 간식을 줬다면 그만큼 사료를 줄여야 체중이 유지됩니다.</p></div>
+      </details>
+      <details>
+        <summary>고양이도 같은 공식으로 계산하나요?</summary>
+        <div class="faq__a"><p>RER 공식은 같지만 활동 계수가 다릅니다. 실내 중성화 고양이는 1.2, 활동적인 고양이는 1.6 정도를 적용합니다. 고양이는 하루 이상 굶으면 지방간 위험이 있어 다이어트도 급격하게 줄이면 안 됩니다.</p></div>
+      </details>
+      <details>
+        <summary>초콜릿을 조금 먹었는데 괜찮을까요?</summary>
+        <div class="faq__a"><p>계산기에서 위험도가 &lsquo;안전 범위&rsquo;로 나와도 24시간은 관찰하세요. 특히 소형견이 다크 초콜릿을 먹었다면 양이 적어도 위험할 수 있습니다. 구토를 유도하는 것은 위험하므로 절대 하지 말고, 걱정되면 병원에 전화해 상담하세요.</p></div>
+      </details>
+      <details>
+        <summary>사료 열량을 모르면 어떻게 하나요?</summary>
+        <div class="faq__a"><p>제조사 고객센터나 제품 상세 페이지에서 확인할 수 있습니다. 모를 때는 건식 사료 평균값인 350kcal/100g을 넣고 계산한 뒤, 실제 체중 변화를 보며 조정하세요. 습식은 보통 80~120kcal/100g으로 열량이 훨씬 낮습니다.</p></div>
+      </details>
+    </div>
+
+    <div class="related">
+      <div class="section__head">
+        <h2>다른 생활 계산기</h2>
+        <p>같이 쓰면 좋은 무료 계산기 6종</p>
+      </div>
+      <div class="related__grid">
+        <a class="related__item" href="https://skin-cycle-calc.vercel.app/"><span class="related__emoji">💉</span><span class="related__txt"><b>시술사이클</b><span>피부과 시술 리터치 주기</span></span><span class="related__arrow">→</span></a>
+        <a class="related__item" href="https://supplement-timer.vercel.app/"><span class="related__emoji">💊</span><span class="related__txt"><b>영양제타임</b><span>상극 조합·복용 시간표</span></span><span class="related__arrow">→</span></a>
+        <a class="related__item" href="https://rent-converter.vercel.app/"><span class="related__emoji">🏠</span><span class="related__txt"><b>전월세계산</b><span>전환율·보증금 손익분기</span></span><span class="related__arrow">→</span></a>
+        <a class="related__item" href="https://caffeine-clock.vercel.app/"><span class="related__emoji">☕</span><span class="related__txt"><b>카페인시계</b><span>잔여 카페인·수면 시간</span></span><span class="related__arrow">→</span></a>
+        <a class="related__item" href="https://travel-duty-calc.vercel.app/"><span class="related__emoji">✈️</span><span class="related__txt"><b>여행면세</b><span>면세 한도·수하물 규정</span></span><span class="related__arrow">→</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__top">
+      <span class="foot__brand"><span class="brand__mark" aria-hidden="true">🐾</span>멍냥칼로리</span>
+      <nav class="foot__links" aria-label="사이트 정보">
+        <a href="/">홈</a>
+        <a href="/about.html">사이트 소개</a>
+        <a href="/privacy.html">개인정보처리방침</a>
+        <a href="/terms.html">이용약관</a>
+        <a href="mailto:image4362@gmail.com">문의</a>
+      </nav>
+    </div>
+    <div class="foot__note">
+      <p>멍냥칼로리의 계산 결과는 수의영양학에서 널리 쓰이는 공식을 정리한 <strong>참고용 정보</strong>이며, 수의학적 진단이 아닙니다. 질환이 있거나 증상이 나타나면 동물병원에 바로 문의하세요.</p>
+      <p>© 2026 멍냥칼로리. 문의: image4362@gmail.com</p>
+    </div>
+  </div>
+</footer>
+
+<script src="/ad-config.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
