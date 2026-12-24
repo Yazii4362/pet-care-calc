@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>강아지 체중별 하루 사료량 계산법 (RER·MER) | 멍냥밥상</title>
+<meta name="description" content="강아지 하루 사료량은 어떻게 계산할까요. RER(70×체중^0.75)과 활동 계수 MER, 체중 2~30kg별 사료량 표, 활동량·중성화·비만에 따른 조정법을 예시와 함께 정리했습니다.">
+<link rel="canonical" href="https://pet-care-calc.vercel.app/guides/dog-food-amount.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="멍냥밥상">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="멍냥밥상">
+<meta property="og:title" content="강아지 체중별 하루 사료량 계산법 (RER·MER) | 멍냥밥상">
+<meta property="og:description" content="강아지 하루 사료량은 어떻게 계산할까요. RER(70×체중^0.75)과 활동 계수 MER, 체중 2~30kg별 사료량 표, 활동량·중성화·비만에 따른 조정법을 예시와 함께 정리했습니다.">
+<meta property="og:url" content="https://pet-care-calc.vercel.app/guides/dog-food-amount.html">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="강아지 체중별 하루 사료량 계산법 (RER·MER) | 멍냥밥상">
+<meta name="twitter:description" content="강아지 하루 사료량은 어떻게 계산할까요. RER(70×체중^0.75)과 활동 계수 MER, 체중 2~30kg별 사료량 표, 활동량·중성화·비만에 따른 조정법을 예시와 함께 정리했습니다.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/favicon.svg">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/styles.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3376087818534224" crossorigin="anonymous"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-C5V863X0J5"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-C5V863X0J5');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "멍냥밥상",
+      "item": "https://pet-care-calc.vercel.app/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "가이드",
+      "item": "https://pet-care-calc.vercel.app/#guides"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "강아지 체중별 하루 사료량 계산법",
+      "item": "https://pet-care-calc.vercel.app/guides/dog-food-amount.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "사료 봉투에 적힌 급여량과 계산 결과가 다른데 뭘 따라야 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "봉투 표기는 활동량이 많은 개체 기준으로 여유 있게 적힌 경우가 많아요. 계산값을 기준으로 시작하고, 2~4주 체중과 체형을 보며 조정하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "5kg 강아지는 하루 몇 g을 먹어야 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "중성화 성견(계수 1.6)과 3,500kcal/kg 사료 기준으로 약 107g이에요. 사료 열량과 활동량에 따라 달라집니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "노령견은 사료를 줄여야 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "나이가 들면 활동량이 줄어 필요 열량이 감소해요. 다만 근육을 지키기 위해 단백질 비율은 잘 챙겨야 하니, 수의사와 상담해 조정하는 것이 좋습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "간식은 사료량에서 빼야 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 간식이 하루 필요 열량의 10% 이내라면 그만큼 사료를 줄여 주세요. 간식 37kcal면 사료 약 10g에 해당합니다."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="hdr">
+  <div class="wrap hdr__in">
+    <a class="brand" href="/"><img class="brand__logo" src="/favicon.svg" width="31" height="31" alt="" aria-hidden="true"><span class="brand__name">멍냥밥상</span></a>
+    <nav class="hdr__nav" aria-label="주요 메뉴">
+      <a href="/#calc">사료량</a>
+      <a href="/#guides">가이드</a>
+      <a href="/#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap page">
+  <nav class="crumb" aria-label="현재 위치"><a href="/">멍냥밥상 홈</a><span aria-hidden="true">›</span><a href="/#guides">가이드</a><span aria-hidden="true">›</span><span>강아지 체중별 사료량 계산법</span></nav>
+  <h1>강아지 체중별 하루 사료량 계산법</h1>
+  <p class="page__meta">멍냥밥상 가이드 · 최종 업데이트 2026-12-25</p>
+  <div class="policy">
+    <p class="guide-lead">사료 봉투에 적힌 급여량은 활동량이 많은 개체를 기준으로 여유 있게 적혀 있는 경우가 많아요. <strong>체중과 활동 계수로 계산하는 공식</strong>과 체중별 표를 정리했어요.</p>
+<h2>1단계: RER(휴식 에너지 요구량)</h2>
+<p>강아지가 아무것도 하지 않고 누워 있어도 쓰는 에너지가 RER이에요. 공식은 <strong>70 × 체중(kg)<sup>0.75</sup></strong>예요. 계산기 없이 대략 알려면 체중(kg) × 30에 가까운 값이라고 생각하면 돼요(예: 5kg → 약 234kcal).</p>
+
+<h2>2단계: 활동 계수(MER) 곱하기</h2>
+<table>
+  <thead><tr><th>상태</th><th>계수</th><th>예시</th></tr></thead>
+  <tbody>
+    <tr><td>중성화한 성견(활동 보통)</td><td>1.6</td><td>5kg → 234 × 1.6 = 374kcal</td></tr>
+    <tr><td>중성화 안 한 성견</td><td>1.8</td><td>5kg → 234 × 1.8 = 421kcal</td></tr>
+    <tr><td>노령견·활동량 적음</td><td>1.2~1.4</td><td>5kg → 281~328kcal</td></tr>
+    <tr><td>체중 감량 필요</td><td>0.8~1.0</td><td>5kg → 187~234kcal</td></tr>
+    <tr><td>성장기(6개월 미만)</td><td>2.0~3.0</td><td>성장 속도·품종에 따라</td></tr>
+  </tbody>
+</table>
+
+<h2>3단계: 사료 열량으로 g 환산</h2>
+<p>사료 봉투에 표시된 열량(예: 3,500kcal/kg = 100g당 350kcal)으로 나눠요. <strong>사료량(g) = 하루 필요 열량 ÷ 사료 100g당 열량 × 100</strong>. 아래 표는 3,500kcal/kg 사료를 기준으로 한 중성화 성견(계수 1.6)의 하루 사료량이에요.</p>
+<table>
+  <thead><tr><th>체중</th><th>RER</th><th>하루 필요 열량(×1.6)</th><th>사료량(350kcal/100g)</th></tr></thead>
+  <tbody>
+    <tr><td>2kg</td><td>약 118kcal</td><td>약 188kcal</td><td>약 54g</td></tr>
+    <tr><td>3kg</td><td>약 160kcal</td><td>약 255kcal</td><td>약 73g</td></tr>
+    <tr><td>5kg</td><td>약 234kcal</td><td>약 374kcal</td><td>약 107g</td></tr>
+    <tr><td>7kg</td><td>약 301kcal</td><td>약 482kcal</td><td>약 138g</td></tr>
+    <tr><td>10kg</td><td>약 394kcal</td><td>약 630kcal</td><td>약 180g</td></tr>
+    <tr><td>15kg</td><td>약 534kcal</td><td>약 854kcal</td><td>약 244g</td></tr>
+    <tr><td>20kg</td><td>약 662kcal</td><td>약 1,059kcal</td><td>약 303g</td></tr>
+    <tr><td>30kg</td><td>약 897kcal</td><td>약 1,436kcal</td><td>약 410g</td></tr>
+  </tbody>
+</table>
+<p class="small">표의 값은 반올림한 참고값이에요. 사료마다 100g당 열량이 달라서, 내 사료 봉투의 kcal/kg을 확인해 나눠 줘야 정확해요.</p>
+
+<h2>계산 예시 하나</h2>
+<p>5kg 중성화 강아지가 3,500kcal/kg 사료를 먹는다면 → RER 234kcal → ×1.6 = 374kcal → 374 ÷ 3.5 ≈ <strong>107g</strong>. 이걸 하루 2~3끼로 나눠 주면 한 끼에 35~54g이에요. 여기에 간식이 들어가면 사료를 그만큼 줄여 주세요(간식은 하루 열량의 10% 이내).</p>
+
+<h2>2~4주마다 조정하세요</h2>
+<ul class="check">
+  <li>계산대로 줬는데 살이 찐다 → 간식·산책량 확인, 사료량 5~10% 줄이기</li>
+  <li>갈비뼈가 잘 안 만져지고 허리 잘록함이 사라졌다 → 과체중(BCS 6~7), 감량 상담</li>
+  <li>사료를 급하게 줄이면 영양 부족·근육 감소 → 주 1~2% 체중 감량 속도로 천천히</li>
+  <li>체중은 같은 시간(아침 공복)에 같은 체중계로 재기</li>
+</ul>
+<p>중성화·나이·품종·활동량에 따라 계수는 달라져요. 비만견·노령견이나 신장·간 질환이 있다면 수의사와 상의해 처방식과 급여량을 정하세요.</p>
+
+<h2>체형으로 마무리 조절하기</h2>
+<p>계산한 사료량은 출발점일 뿐이에요. 같은 체중이라도 근육량과 활동량에 따라 필요 열량이 달라요. 2~4주마다 체중과 체형을 확인해, 갈비가 적당히 만져지고 위에서 봤을 때 허리 잘록함이 보이면 잘 맞고 있는 것이에요. 살이 찐다 싶으면 사료를 5~10%만 줄이고 간식부터 점검하세요.</p>
+<p>사료마다 100g당 열량이 300~450kcal로 차이가 커요. 같은 g을 줘도 사료에 따라 열량이 30% 이상 차이 날 수 있어서, 새 사료로 바꿀 때는 봉투의 kcal/kg을 보고 급여량을 다시 계산해 주세요.</p>
+    <div class="cta">
+      <a class="btn" href="/#calc">우리 아이 사료량 계산하기 →</a>
+      <a class="btn btn--ghost" href="/">계산기 홈으로</a>
+    </div>
+    <div class="ad-slot" data-slot="guide"></div>
+    <h2>자주 묻는 질문</h2>
+    <div class="faq">
+      <details open>
+        <summary>사료 봉투에 적힌 급여량과 계산 결과가 다른데 뭘 따라야 하나요?</summary>
+        <div class="faq__a"><p>봉투 표기는 활동량이 많은 개체 기준으로 여유 있게 적힌 경우가 많아요. 계산값을 기준으로 시작하고, 2~4주 체중과 체형을 보며 조정하세요.</p></div>
+      </details>
+      <details>
+        <summary>5kg 강아지는 하루 몇 g을 먹어야 하나요?</summary>
+        <div class="faq__a"><p>중성화 성견(계수 1.6)과 3,500kcal/kg 사료 기준으로 <u>약 107g</u>이에요. 사료 열량과 활동량에 따라 달라집니다.</p></div>
+      </details>
+      <details>
+        <summary>노령견은 사료를 줄여야 하나요?</summary>
+        <div class="faq__a"><p>나이가 들면 활동량이 줄어 필요 열량이 감소해요. 다만 근육을 지키기 위해 단백질 비율은 잘 챙겨야 하니, 수의사와 상담해 조정하는 것이 좋습니다.</p></div>
+      </details>
+      <details>
+        <summary>간식은 사료량에서 빼야 하나요?</summary>
+        <div class="faq__a"><p>네. 간식이 하루 필요 열량의 10% 이내라면 그만큼 사료를 줄여 주세요. 간식 37kcal면 사료 약 10g에 해당합니다.</p></div>
+      </details>
+    </div>
+    <p class="guide-disclaimer">멍냥밥상의 가이드는 일반적으로 알려진 기준을 정리한 참고 정보이며, 개인의 상황에 따라 달라질 수 있습니다. 중요한 결정 전에는 반드시 해당 분야 전문가와 상담하세요.</p>
+  </div>
+
+  <div class="related">
+    <div class="section__head">
+      <h2>멍냥밥상 가이드 더 보기</h2>
+      <p>사료량·음수량·위험 음식을 더 자세히 · 같은 카테고리 가이드 6편</p>
+    </div>
+    <div class="related__grid">
+        <a class="related__item" href="/guides/cat-water-intake.html"><span class="related__emoji">🐱</span><span class="related__txt"><b>고양이 음수량·습식 비율</b><span>하루 음수량 기준과 계산 예시</span></span><span class="related__arrow">→</span></a>
+        <a class="related__item" href="/guides/dog-toxic-foods.html"><span class="related__emoji">⚠️</span><span class="related__txt"><b>강아지 절대 금지 음식</b><span>포도·초콜릿·양파·자일리톨 위험량</span></span><span class="related__arrow">→</span></a>
+        <a class="related__item" href="/guides/cat-toxic-foods.html"><span class="related__emoji">🌿</span><span class="related__txt"><b>고양이 중독 식물·음식</b><span>백합·디펜바키아 등 위험 식물</span></span><span class="related__arrow">→</span></a>
+        <a class="related__item" href="/guides/senior-overweight-diet.html"><span class="related__emoji">🦴</span><span class="related__txt"><b>노령견·비만견 다이어트 식단</b><span>BCS 체형 점수와 감량 열량 계산</span></span><span class="related__arrow">→</span></a>
+        <a class="related__item" href="/guides/treat-calories-10-percent.html"><span class="related__emoji">🍖</span><span class="related__txt"><b>간식 칼로리 10% 법칙</b><span>하루 간식 예산과 칼로리 표</span></span><span class="related__arrow">→</span></a>
+        <a class="related__item" href="/guides/homemade-cooked-food.html"><span class="related__emoji">🍲</span><span class="related__txt"><b>수제 간식·화식 주의사항</b><span>영양 불균형·위생·전환 방법</span></span><span class="related__arrow">→</span></a>
+    </div>
+  </div>
+
+  <div class="related">
+    <div class="section__head">
+      <h2>다른 생활 계산기</h2>
+      <p>같이 쓰면 좋은 무료 계산기 6종</p>
+    </div>
+    <div class="related__grid">
+        <a class="related__item" href="https://skin-cycle-calc.vercel.app/"><span class="related__emoji">💉</span><span class="related__txt"><b>스킨콕</b><span>피부과 시술 리터치 주기</span></span><span class="related__arrow">→</span></a>
+        <a class="related__item" href="https://supplement-timer.vercel.app/"><span class="related__emoji">💊</span><span class="related__txt"><b>알약톡</b><span>상극 조합·복용 시간표</span></span><span class="related__arrow">→</span></a>
+        <a class="related__item" href="https://rent-converter.vercel.app/"><span class="related__emoji">🏠</span><span class="related__txt"><b>집콕계산</b><span>전환율·보증금 손익분기</span></span><span class="related__arrow">→</span></a>
+        <a class="related__item" href="https://caffeine-clock-kr.vercel.app/"><span class="related__emoji">☕</span><span class="related__txt"><b>카페인똑딱</b><span>잔여 카페인·수면 시간</span></span><span class="related__arrow">→</span></a>
+        <a class="related__item" href="https://travel-duty-calc.vercel.app/"><span class="related__emoji">✈️</span><span class="related__txt"><b>캐리어쏙</b><span>면세 한도·수하물 규정</span></span><span class="related__arrow">→</span></a>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__top">
+      <span class="foot__brand"><img class="brand__logo" src="/favicon.svg" width="31" height="31" alt="" aria-hidden="true">멍냥밥상</span>
+      <nav class="foot__links" aria-label="사이트 정보">
+        <a href="/">홈</a>
+        <a href="/#guides">가이드</a>
+        <a href="/about.html">사이트 소개</a>
+        <a href="/privacy.html">개인정보처리방침</a>
+        <a href="/terms.html">이용약관</a>
+        <a href="mailto:image4362@gmail.com">문의</a>
+      </nav>
+    </div>
+    <div class="foot__note">
+      <p>멍냥밥상의 계산 결과는 일반적으로 알려진 기준을 정리한 <strong>참고용 정보</strong>이며, 전문적인 진단·처방·법률·세무·투자 자문이 아닙니다. 중요한 결정 전에는 반드시 해당 분야 전문가와 상담하세요.</p>
+      <p>© 2026 멍냥밥상. 문의: image4362@gmail.com</p>
+    </div>
+  </div>
+</footer>
+<script src="/ad-config.js"></script>
+</body>
+</html>
